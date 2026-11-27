@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atestados × Datas de Prova</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Atestados × Datas de Prova</h1>
+  <p class="privacy">🔒 Os arquivos são lidos apenas neste navegador. Nada é enviado nem salvo: ao fechar ou recarregar a página, os dados somem.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>1. Relatório de atestados</h2>
+    <label class="drop" id="drop">
+      <input type="file" id="files" accept=".pdf,.csv,application/pdf,text/csv" multiple>
+      <span><strong>Clique para escolher</strong> ou arraste aqui o PDF do relatório “Abono de Faltas” (também aceita CSV). Pode enviar mais de um arquivo (ex.: EF e EM).</span>
+    </label>
+    <ul id="fileList" class="file-list"></ul>
+    <p id="loadStatus" class="status"></p>
+  </section>
+
+  <section class="card">
+    <h2>2. Datas de prova</h2>
+    <p class="hint">Informe cada data de prova. Em “Turmas”, deixe vazio para todas ou digite o início do código da turma, separado por vírgula (ex.: <code>EF8, EF9</code> ou <code>EM1DM</code>).</p>
+    <table class="provas">
+      <thead><tr><th>Data</th><th>Turmas (opcional)</th><th>Descrição (opcional)</th><th></th></tr></thead>
+      <tbody id="provas"></tbody>
+    </table>
+    <button type="button" id="addProva" class="secondary">+ Adicionar data</button>
+    <datalist id="turmasList"></datalist>
+  </section>
+
+  <section class="card">
+    <div class="results-head">
+      <h2>3. Alunos com atestado no dia da prova</h2>
+      <div class="actions">
+        <input type="search" id="search" placeholder="Filtrar por aluno ou turma…">
+        <button type="button" id="exportCsv" class="secondary" disabled>Exportar Excel (CSV)</button>
+        <button type="button" id="print" class="secondary" disabled>Imprimir</button>
+      </div>
+    </div>
+    <p id="summary" class="status"></p>
+    <div id="results"></div>
+  </section>
+</main>
+
+<script src="vendor/pdf.min.js"></script>
+<script src="vendor/pdf.worker.min.js"></script>
+<script src="parser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
